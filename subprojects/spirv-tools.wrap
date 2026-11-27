@@ -1,0 +1,9 @@
+[wrap-file]
+directory = SPIRV-Tools-b1d2dc272aee6e6c9454d202fe88cbcbbeaab72c
+source_url = https://github.com/KhronosGroup/SPIRV-Tools/archive/b1d2dc272aee6e6c9454d202fe88cbcbbeaab72c.tar.gz
+source_filename = spirv-tools.tar.gz
+source_hash = 493b9a212ae69ad37e89ed51e8174bb336be2ff15d9ba30b0c7a7a65c5f5600c
+patch_directory = spirv-tools
+
+[provide]
+dependency_names = spirv-tools, spirv_tools_dep

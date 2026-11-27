@@ -1,0 +1,9 @@
+[wrap-file]
+directory = SPIRV-Headers-f6f78c717057ac7f5f3ea021f3f962aaf9d4da7e
+source_url = https://github.com/KhronosGroup/SPIRV-Headers/archive/f6f78c717057ac7f5f3ea021f3f962aaf9d4da7e.tar.gz
+source_filename = spirv-headers.tar.gz
+source_hash = 310e2629c52ec63e37dcb01588283a685b639d4c01522bc91b282fd3b737c581
+patch_directory = spirv-headers
+
+[provide]
+dependency_names = spirv-headers, spirv_headers_dep

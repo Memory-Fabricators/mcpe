@@ -1,0 +1,9 @@
+[wrap-file]
+directory = VulkanMemoryAllocator-e833b3ec951b39a8110bb78c2336a9e9bb869d9d
+source_url = https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/archive/e833b3ec951b39a8110bb78c2336a9e9bb869d9d.tar.gz
+source_filename = vma.tar.gz
+source_hash = ed7ef8b6967b597afb1b267a2b22b1a7bc7a4bc53b6308ea5e664e195d2f6e10
+patch_directory = vma
+
+[provide]
+dependency_names = vma, vma_dep

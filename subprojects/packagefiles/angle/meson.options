@@ -1,0 +1,7 @@
+option(
+  'vulkan_display_mode',
+  type: 'combo',
+  choices: ['simple', 'headless', 'offscreen'],
+  value: 'simple',
+  description: 'Vulkan display backend used by ANGLE on Linux/Emscripten',
+)

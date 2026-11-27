@@ -1,0 +1,9 @@
+[wrap-file]
+directory = Vulkan-Headers-d277a0a3cda9c682708c93279f0c72cd6b0ae3f3
+source_url = https://github.com/KhronosGroup/Vulkan-Headers/archive/d277a0a3cda9c682708c93279f0c72cd6b0ae3f3.tar.gz
+source_filename = vulkan-headers.tar.gz
+source_hash = cda011ecf44c32e281f11662933a02b42d5e1277243ebb2f1ebef8ee35876aae
+patch_directory = vulkan-headers
+
+[provide]
+dependency_names = vulkan-headers, vulkan_headers_dep

@@ -31,6 +31,11 @@ dedicated_deps = []
 client_deps = []
 client_cpp_args = []
 client_link_args = []
+use_angle = get_option('angle')
+if use_angle and build_web
+  error('The ANGLE subproject cannot be used with the Emscripten web client.')
+endif
+
 
 if build_web
   client_cpp_args += [
@@ -63,8 +68,12 @@ else
 
   if build_client
     sdl3_dep = dependency('sdl3')
+    if use_angle
+      gles_dep = dependency('angle', fallback: ['angle', 'angle_dep'])
+    else
+      gles_dep = meson.get_compiler('c').find_library('GLESv1_CM')
+    endif
     libpng_dep = dependency('libpng')
-    gles_dep = meson.get_compiler('c').find_library('GLESv1_CM')
     client_deps += [sdl3_dep, openal_dep, libpng_dep, gles_dep]
 
     if host_machine.system() == 'darwin'

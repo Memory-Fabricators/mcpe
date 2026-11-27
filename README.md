@@ -10,8 +10,7 @@
 
 ## Building from Source
 
-You will need Meson (>=1.12), Ninja and a GLESv1 translation layer (or native device support).
-You can install my Zig 0.17-based libANGLE replacement at `https://github.com/tinted-software/angle_zig` for the easiest route.
+You will need Meson (>=1.12), Ninja and GLESv1 OR Vulkan-capable hardware for the easiest route.
 
 ```bash
 meson setup build
@@ -21,6 +20,11 @@ meson compile -C build
 # Start the client
 ./build/mcpe_sdl3
 ```
+To build the bundled ANGLE (Vulkan-only) GLES/EGL provider instead of a system
+GLESv1 library, configure with `-Dangle=true`. Meson downloads ANGLE and its
+pinned dependencies through the wraps in `subprojects/`; no GN, CMake or Bazel
+is used.
+
 
 ## HTML/Wasm (Emscripten)
 

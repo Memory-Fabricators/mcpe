@@ -18,3 +18,9 @@ option(
     value: false,
     description: 'Build an HTML/Wasm client with Emscripten',
 )
+option(
+    'angle',
+    type: 'boolean',
+    value: false,
+    description: 'Use the bundled ANGLE Vulkan backend as the GLES/EGL provider',
+)

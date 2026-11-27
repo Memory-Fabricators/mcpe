@@ -1,0 +1,11 @@
+# ANGLE is pinned to the upstream commit whose DEPS revisions the bundled
+# Meson packagefiles target. Only the Vulkan renderer is built.
+[wrap-file]
+directory = angle-7df9c051b45e1881a6415d13f18b402447c96ecb
+source_url = https://github.com/google/angle/archive/7df9c051b45e1881a6415d13f18b402447c96ecb.tar.gz
+source_filename = angle-7df9c051b45e1881a6415d13f18b402447c96ecb.tar.gz
+source_hash = a0ea559905332331ca49d2f80b62fdac7c90bb0b7abec32a157014847a59b005
+patch_directory = angle
+
+[provide]
+dependency_names = angle, egl, glesv2
