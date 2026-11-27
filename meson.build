@@ -12,7 +12,7 @@ project(
     'cpp_rtti=false',
     'cpp_eh=none',
   ],
-  meson_version: '>=1.12.0',
+  meson_version: '>=1.13.0',
 )
 
 build_client = get_option('build_client')

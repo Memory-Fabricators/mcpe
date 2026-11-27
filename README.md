@@ -10,7 +10,7 @@
 
 ## Building from Source
 
-You will need Meson (>=1.12), Ninja and GLESv1 OR Vulkan-capable hardware for the easiest route.
+You will need Meson (>=1.13), Ninja and GLESv1 OR Vulkan-capable hardware for the easiest route.
 
 ```bash
 meson setup build
