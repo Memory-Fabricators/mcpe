@@ -36,6 +36,21 @@ if use_angle and build_web
   error('The ANGLE subproject cannot be used with the Emscripten web client.')
 endif
 
+if use_angle
+  # Kept in sync with subprojects/angle.wrap. Global arguments are refreshed by
+  # `meson setup --reconfigure`; subproject default_options are not.
+  angle_wrap_dir = 'angle-7df9c051b45e1881a6415d13f18b402447c96ecb'
+  angle_inc_arg = '-I' + (
+    meson.project_source_root() / 'subprojects' / angle_wrap_dir / 'include'
+  )
+  foreach lang : ['c', 'cpp', 'objc', 'objcpp']
+    add_global_arguments(angle_inc_arg, language: lang)
+    add_global_arguments('-DSDL_VIDEO_OPENGL_EGL=1', language: lang)
+    add_global_arguments('-DSDL_VIDEO_STATIC_ANGLE=1', language: lang)
+    add_global_arguments('-DSDL_VIDEO_OPENGL_ES2=1', language: lang)
+  endforeach
+endif
+
 
 if build_web
   client_cpp_args += [
@@ -67,12 +82,8 @@ else
   dedicated_deps += openal_dep
 
   if build_client
+    gles_dep = dependency('angle', fallback: ['angle', 'angle_dep'])
     sdl3_dep = dependency('sdl3')
-    if use_angle
-      gles_dep = dependency('angle', fallback: ['angle', 'angle_dep'])
-    else
-      gles_dep = meson.get_compiler('c').find_library('GLESv1_CM')
-    endif
     libpng_dep = dependency('libpng')
     client_deps += [sdl3_dep, openal_dep, libpng_dep, gles_dep]
 
