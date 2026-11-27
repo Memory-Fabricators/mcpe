@@ -3,8 +3,8 @@
 
 #include "SoundSystem.h"
 
-#import <AL/al.h>
-#import <AL/alc.h>
+#include <al.h>
+#include <alc.h>
 
 #include <list>
 #include <vector>
