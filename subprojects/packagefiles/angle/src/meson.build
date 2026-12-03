@@ -104,6 +104,8 @@ angle_common_sources = files(
   'common/system_utils_posix.cpp',
   'common/linux/window_system.cpp',
   'common/linux/window_system.h',
+  'common/linux/dma_buf_utils.cpp',
+  'common/linux/dma_buf_utils.h',
 )
 
 angle_common_sources_mac = files(
